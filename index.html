@@ -6,7 +6,6 @@
   <title>Trợ Lý Đối Chiếu TMĐT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f4f6fb;
@@ -22,7 +21,7 @@
       --info-bg: #eef2ff; --info-tx: #4338ca;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 42%, #f1f5f9 100%); min-height: 100vh; color: var(--text); font-size: 14px; }
+    body { margin: 0; font-family: 'Times New Roman', Times, Georgia, serif; background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 42%, #f1f5f9 100%); min-height: 100vh; color: var(--text); font-size: 15.5px; line-height: 1.5; } button, input, select, textarea { font-family: 'Times New Roman', Times, Georgia, serif; }
     .hidden { display: none !important; }
 
 
@@ -279,7 +278,7 @@
           <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:4px">
             <div class="field"><label>Hộ kinh doanh</label><select id="rcBiz"></select></div>
             <div class="field"><label>Kỳ đối chiếu (YYYY-MM)</label><input id="rcPeriod" placeholder="2026-11" value="2026-11" /></div>
-            <div class="field"><label>Link / ID thư mục lưu kết quả (tùy chọn)</label><input id="rcOutFolder" placeholder="Để trống nếu lưu ở Drive gốc" /></div>
+            <div class="field"><label>Link / ID thư mục lưu kết quả (tùy chọn)</label><input id="rcOutFolder" placeholder="Mặc định: GAS_Doi_Chieu_TMDT_Source / Kết quả đối chiếu" /></div>
           </div>
         </div>
         <div class="card">
@@ -1216,33 +1215,38 @@
     }
     async function handleRcUpload(fileList) {
       if (!fileList || !fileList.length) return;
-      showMsg('rcUploadMsg', 'Đang đọc ' + fileList.length + ' file từ máy...', 'info');
-
-
+      const files = Array.from(fileList);
+      const total = files.length;
+      const targetTab = RC_CHANNEL;
       let okCnt = 0;
+      let doneCnt = 0;
       const errs = [];
-      for (let i = 0; i < fileList.length; i++) {
-        const file = fileList[i];
-        try {
-          const b64 = await readFileBase64_(file);
-          const res = await call('apiParseUploadedFile', TOKEN, RC_CHANNEL, file.name, file.type || '', b64, '');
-          if (res && res.ok) {
-            RC_FILES[RC_CHANNEL].push(res);
-            okCnt++;
+      const BATCH_SIZE = 3;
+      showMsg('rcUploadMsg', 'Đang nạp song song ' + total + ' file (0/' + total + ')...', 'info');
+
+      for (let start = 0; start < total; start += BATCH_SIZE) {
+        const chunk = files.slice(start, start + BATCH_SIZE);
+        await Promise.all(chunk.map(async (file) => {
+          try {
+            const b64 = await readFileBase64_(file);
+            const res = await call('apiParseUploadedFile', TOKEN, targetTab, file.name, file.type || '', b64, '');
+            if (res && res.ok) {
+              RC_FILES[targetTab].push(res);
+              okCnt++;
+            }
+          } catch (e) {
+            errs.push('Lỗi đọc "' + file.name + '": ' + (e.message || e));
+          } finally {
+            doneCnt++;
+            showMsg('rcUploadMsg', 'Đang nạp song song... (' + doneCnt + '/' + total + ' file xong)', 'info');
           }
-        } catch (e) {
-
-
-          errs.push('Lỗi đọc "' + file.name + '": ' + (e.message || e));
-        }
+        }));
       }
       $('rcFileInput').value = '';
       renderRcFiles();
-
-
       updateRcTabBadges_();
       const msgs = [];
-      if (okCnt > 0) msgs.push('Đã nạp thành công ' + okCnt + ' file vào tab "' + RC_CHANNEL + '".');
+      if (okCnt > 0) msgs.push('Đã nạp thành công ' + okCnt + '/' + total + ' file vào tab "' + targetTab + '".');
       if (errs.length > 0) msgs.push(errs.join('\n'));
       if (msgs.length > 0) showMsg('rcUploadMsg', msgs.join('\n'), errs.length > 0 && okCnt === 0 ? 'err' : (errs.length > 0 ? 'warn' : 'ok'));
     }
