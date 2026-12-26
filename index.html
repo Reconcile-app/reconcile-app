@@ -141,6 +141,34 @@
     .subtab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .file-chip { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--border); background: #f8fafc; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: 13px; }
     .drop-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+    .ai-card { margin-top: 10px; background: #fafbfe; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; color: #1f2937; font-size: 13.5px; line-height: 1.6; }
+    .ai-intro { margin: 0 0 10px; color: #475569; font-size: 13px; }
+    .ai-section { background: #ffffff; border: 1px solid #e5e7eb; border-left: 3px solid #6366f1; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+    .ai-section.ai-ok { border-left-color: #10b981; background: #f8fdfb; }
+    .ai-section.ai-warn { border-left-color: #f59e0b; background: #fffdf7; }
+    .ai-section.ai-action { border-left-color: #3b82f6; background: #f8fbff; }
+    .ai-section-title { font-weight: 700; color: #0f172a; margin-bottom: 3px; font-size: 13.5px; }
+    .ai-section-body { color: #334155; font-size: 13px; }
+    .ai-num-list { margin: 6px 0 0; padding-left: 18px; color: #1e293b; font-size: 13px; }
+    .ai-num-list li { margin-bottom: 4px; }
+    .ai-card strong { color: #0f172a; font-weight: 700; }
+    .ai-btn-copy { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+    .ai-btn-copy:hover { background: #e0e7ff; }
+    .ai-table-wrap { overflow-x: auto; margin-top: 8px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
+    .ai-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .ai-table th { background: #f1f5f9; color: #334155; font-weight: 700; text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+    .ai-table td { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: top; color: #1f2937; }
+    .ai-table tr:last-child td { border-bottom: none; }
+    .ai-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .ai-pill-pre { background: #fef3c7; color: #92400e; }
+    .ai-pill-int { background: #e2e8f0; color: #334155; }
+    .ai-pill-ref { background: #e0e7ff; color: #3730a3; }
+    .ai-pill-pay { background: #dcfce7; color: #166534; }
+    .ai-pill-err { background: #fee2e2; color: #991b1b; }
+    .ai-msg-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; line-height: 1.6; color: #0f172a; white-space: pre-wrap; margin-top: 10px; }
+    .btn-ai-soft { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
+    .btn-ai-soft:hover { background: #ede9fe; }
+    .ai-inline-out { margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -224,8 +252,16 @@
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
-            <strong>&#129302; Giải trình AI (tùy chọn)</strong>
-            <button class="btn btn-sm" id="btnAi" onclick="runAiExplain()">Tạo giải trình ngắn</button>
+            <strong>&#129302; Trợ lý AI Đối chiếu</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <select id="aiMsgTarget" style="width:auto;padding:5px 8px;font-size:12px;border-radius:8px">
+                <option value="ke_toan">Tin nhắn Kế toán</option>
+                <option value="khach_hang">Tin nhắn Khách hàng</option>
+              </select>
+              <button class="btn btn-sm btn-ai-soft" id="btnAiDraft" onclick="runAiDraft()">Soạn tin nhắn nhắc</button>
+              <button class="btn btn-sm" id="btnAi" onclick="runAiExplain()">Giải trình ngắn</button>
+              <button class="btn btn-sm ai-btn-copy hidden" id="btnCopyAi" onclick="copyAiText()">Sao chép</button>
+            </div>
           </div>
           <div id="aiInfo" style="font-size:12px;color:var(--muted)"></div>
           <div id="aiOutput"></div>
@@ -698,8 +734,11 @@
           ${r.note ? `<div class="report-note">${esc(r.note)}</div>` : ''}
           <div class="report-actions">
             ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Mở Google Sheets ↗</a>` : ''}
+            ${url ? `<button class="btn btn-ai-soft btn-sm" onclick="runAiBankClassify('${esc(r.id)}','${esc(url)}','${esc(r.business_id)}')">AI Phân loại sao kê</button>` : ''}
+            ${url ? `<button class="btn btn-ai-soft btn-sm" onclick="runAiMismatch('${esc(r.id)}','${esc(url)}','${esc(r.business_id)}')">AI Soi lỗi lệch</button>` : ''}
             ${canEdit ? `<button class="btn btn-sec btn-sm" onclick="openReportModal('${esc(r.id)}')">Cập nhật trạng thái</button>` : ''}
           </div>
+          <div id="aiRep_${esc(r.id)}" class="ai-inline-out"></div>
         </div>`;
       }).join('') || '<div class="card" style="color:var(--muted)">Chưa có báo cáo cho bộ lọc này.</div>';
     }
@@ -894,18 +933,187 @@
     }
 
 
+    let LAST_AI_TEXT = '';
+
+    function fmtInlineMd(s) {
+      return esc(s)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
+    function renderAiCard(raw) {
+      const lines = String(raw || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const intro = [];
+      const sections = [];
+      let current = null;
+      for (const line of lines) {
+        const bulletMatch = line.match(/^[-*•]\s+(.+)$/);
+        const numMatch = line.match(/^(\d+)[.)]\s+(.+)$/);
+        if (bulletMatch) {
+          const text = bulletMatch[1];
+          const titleSplit = text.match(/^\*\*([^*]+?):?\*\*:?\s*(.*)$/);
+          let title = '', body = text;
+          if (titleSplit) {
+            title = titleSplit[1].replace(/:$/, '').trim();
+            body = titleSplit[2].trim();
+          }
+          let cls = '';
+          const low = (title + ' ' + body).toLowerCase();
+          if (low.includes('hoàn tất') || low.includes('khớp 100%') || low.includes('đã chốt')) cls = 'ai-ok';
+          else if (low.includes('cần kiểm tra') || low.includes('thiếu') || low.includes('lệch') || low.includes('cần bổ sung')) cls = 'ai-warn';
+          else if (low.includes('ưu tiên') || low.includes('hành động') || low.includes('đề xuất')) cls = 'ai-action';
+          current = { title, body, cls, items: [] };
+          sections.push(current);
+        } else if (numMatch) {
+          if (!current) {
+            current = { title: 'Việc cần xử lý', body: '', cls: 'ai-action', items: [] };
+            sections.push(current);
+          }
+          current.items.push(numMatch[2]);
+        } else if (current && !current.items.length) {
+          current.body = (current.body ? current.body + ' ' : '') + line;
+        } else {
+          intro.push(line);
+        }
+      }
+      if (!sections.length) {
+        return `<div class="ai-card">${lines.map(l => `<p style="margin:0 0 6px">${fmtInlineMd(l)}</p>`).join('')}</div>`;
+      }
+      let html = '<div class="ai-card">';
+      if (intro.length) html += `<p class="ai-intro">${intro.map(fmtInlineMd).join(' ')}</p>`;
+      for (const sec of sections) {
+        html += `<div class="ai-section ${sec.cls}">`;
+        if (sec.title) html += `<div class="ai-section-title">${fmtInlineMd(sec.title)}</div>`;
+        if (sec.body) html += `<div class="ai-section-body">${fmtInlineMd(sec.body)}</div>`;
+        if (sec.items.length) html += `<ol class="ai-num-list">${sec.items.map(i => `<li>${fmtInlineMd(i)}</li>`).join('')}</ol>`;
+        html += '</div>';
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function copyAiText() {
+      if (!LAST_AI_TEXT) return;
+      const clean = LAST_AI_TEXT.replace(/\*\*/g, '').replace(/^\s*\*\s+/gm, '• ');
+      navigator.clipboard.writeText(clean).then(() => {
+        const b = $('btnCopyAi');
+        if (b) { const old = b.textContent; b.textContent = 'Đã chép!'; setTimeout(() => { b.textContent = old; }, 1600); }
+      }).catch(() => {});
+    }
+
     async function runAiExplain() {
+      const btn = $('btnAi');
+      const copyBtn = $('btnCopyAi');
+      if (copyBtn) copyBtn.classList.add('hidden');
+      if (btn) { btn.disabled = true; btn.textContent = 'Đang phân tích...'; }
       showMsg('aiOutput', 'Đang gọi Gemini...', 'info');
       try {
         const res = await call('apiExplainWithAi', TOKEN, $('fPeriod').value, $('fBiz').value);
         if (!res.ok) return showMsg('aiOutput', res.error, 'err');
-        showMsg('aiOutput', res.text, 'info');
+        LAST_AI_TEXT = res.text || '';
+        $('aiOutput').innerHTML = renderAiCard(LAST_AI_TEXT);
+        if (copyBtn && LAST_AI_TEXT) copyBtn.classList.remove('hidden');
         if (STATE && STATE.ai) {
           STATE.ai.used_today = res.used_today;
           STATE.ai.daily_limit = res.daily_limit;
           updateAiBanner(STATE.ai);
         }
-      } catch (e) { showMsg('aiOutput', e.message || e, 'err'); }
+      } catch (e) {
+        showMsg('aiOutput', e.message || e, 'err');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Giải trình ngắn'; }
+      }
+    }
+
+    function aiCatPillClass_(cat) {
+      const c = String(cat || '').toLowerCase();
+      if (c.includes('ck trước')) return 'ai-pill-pre';
+      if (c.includes('nội bộ')) return 'ai-pill-int';
+      if (c.includes('hoàn tiền') || c.includes('đối soát')) return 'ai-pill-ref';
+      if (c.includes('tiền sàn')) return 'ai-pill-pay';
+      return 'ai-pill-err';
+    }
+
+    function syncAiUsage_(res) {
+      if (res && typeof res.used_today !== 'undefined' && STATE && STATE.ai) {
+        STATE.ai.used_today = res.used_today;
+        STATE.ai.daily_limit = res.daily_limit;
+        updateAiBanner(STATE.ai);
+      }
+    }
+
+    async function runAiDraft() {
+      const btn = $('btnAiDraft');
+      const copyBtn = $('btnCopyAi');
+      const target = $('aiMsgTarget') ? $('aiMsgTarget').value : 'ke_toan';
+      if (copyBtn) copyBtn.classList.add('hidden');
+      if (btn) { btn.disabled = true; btn.textContent = 'Đang soạn...'; }
+      showMsg('aiOutput', 'Đang nhờ Gemini soạn tin nhắn...', 'info');
+      try {
+        const res = await call('apiAiDraftFollowUp', TOKEN, $('fPeriod').value, $('fBiz').value, target);
+        if (!res.ok) return showMsg('aiOutput', res.error, 'err');
+        LAST_AI_TEXT = res.text || '';
+        $('aiOutput').innerHTML = `<div class="ai-msg-box">${esc(LAST_AI_TEXT)}</div>`;
+        if (copyBtn && LAST_AI_TEXT) copyBtn.classList.remove('hidden');
+        syncAiUsage_(res);
+      } catch (e) {
+        showMsg('aiOutput', e.message || e, 'err');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Soạn tin nhắn nhắc'; }
+      }
+    }
+
+    async function runAiBankClassify(targetId, sheetUrl, businessId) {
+      const boxId = 'aiRep_' + targetId;
+      const box = $(boxId);
+      if (!box) return;
+      showMsg(boxId, 'AI đang đọc & phân loại các dòng sao kê ngân hàng...', 'info');
+      try {
+        const res = await call('apiAiClassifyBankNotes', TOKEN, sheetUrl, businessId);
+        if (!res.ok) return showMsg(boxId, res.error, 'err');
+        syncAiUsage_(res);
+        const rowsHtml = (res.items || []).map(it => `
+          <tr>
+            <td style="white-space:nowrap;color:#64748b">#${esc(it.row_num)}</td>
+            <td><span class="ai-pill ${aiCatPillClass_(it.category)}">${esc(it.category)}</span></td>
+            <td><b>${esc(it.summary)}</b><div style="font-size:11.5px;color:#475569;margin-top:2px">${esc(it.reason)}</div></td>
+            <td style="color:#1e3a8a;font-weight:500">${esc(it.action)}</td>
+          </tr>`).join('');
+        box.innerHTML = `<div class="ai-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap">
+            <strong>Phân loại AI — ${esc(res.sheet_name)} (${(res.items || []).length}/${esc(res.total_scanned)} dòng)</strong>
+            <button class="btn btn-sec btn-sm" onclick="$('${esc(boxId)}').innerHTML=''">Đóng</button>
+          </div>
+          <div class="ai-table-wrap"><table class="ai-table">
+            <thead><tr><th>Dòng</th><th>Phân loại</th><th>Tóm tắt & Lý do</th><th>Việc cần làm</th></tr></thead>
+            <tbody>${rowsHtml || '<tr><td colspan="4">Không có dòng nào.</td></tr>'}</tbody>
+          </table></div>
+        </div>`;
+      } catch (e) {
+        showMsg(boxId, e.message || e, 'err');
+      }
+    }
+
+    async function runAiMismatch(targetId, sheetUrl, businessId) {
+      const boxId = 'aiRep_' + targetId;
+      const box = $(boxId);
+      if (!box) return;
+      showMsg(boxId, 'AI đang quét các tab lệch / thiếu để tìm nguyên nhân...', 'info');
+      try {
+        const res = await call('apiAiAnalyzeMismatches', TOKEN, sheetUrl, businessId);
+        if (!res.ok) return showMsg(boxId, res.error, 'err');
+        syncAiUsage_(res);
+        const tabsNote = (res.tab_names && res.tab_names.length) ? ` (${esc(res.tab_names.join(', '))} • ${esc(res.sample_count)} dòng mẫu)` : '';
+        box.innerHTML = `<div style="margin-top:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <strong style="font-size:13px;color:#0f172a">AI Soi nguyên nhân lệch${tabsNote}</strong>
+            <button class="btn btn-sec btn-sm" onclick="$('${esc(boxId)}').innerHTML=''">Đóng</button>
+          </div>
+          ${renderAiCard(res.text)}
+        </div>`;
+      } catch (e) {
+        showMsg(boxId, e.message || e, 'err');
+      }
     }
 
 
@@ -1104,7 +1312,9 @@
         });
         if (res && res.ok && res.report) {
           const checksHtml = (res.techChecks || []).map(c => `<li><b>${esc(c.item)}:</b> ${esc(c.value)} — ${esc(c.status)} (${esc(c.note)})</li>`).join('');
-          $('rcResultBox').innerHTML = `<div class="msg msg-ok"><b>Hoàn tất đối chiếu & đã lưu vào danh sách Báo cáo!</b><ul style="margin:6px 0 10px 18px;padding:0">${checksHtml}</ul><a href="${esc(safeUrl(res.report.url))}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Mở báo cáo Google Sheets ↗</a></div>`;
+          const repUrl = safeUrl(res.report.url);
+          const repBiz = $('rcBiz') ? $('rcBiz').value : '';
+          $('rcResultBox').innerHTML = `<div class="msg msg-ok"><b>Hoàn tất đối chiếu & đã lưu vào danh sách Báo cáo!</b><ul style="margin:6px 0 10px 18px;padding:0">${checksHtml}</ul><div style="display:flex;gap:6px;flex-wrap:wrap"><a href="${esc(repUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Mở báo cáo Google Sheets ↗</a><button class="btn btn-ai-soft btn-sm" onclick="runAiBankClassify('rc','${esc(repUrl)}','${esc(repBiz)}')">AI Phân loại sao kê</button><button class="btn btn-ai-soft btn-sm" onclick="runAiMismatch('rc','${esc(repUrl)}','${esc(repBiz)}')">AI Soi lỗi lệch</button></div><div id="aiRep_rc" class="ai-inline-out"></div></div>`;
           refreshData().catch(() => {});
         }
       } catch (e) {
