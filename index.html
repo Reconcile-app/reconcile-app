@@ -504,7 +504,11 @@
         TOKEN = res.token;
         localStorage.setItem('gas_reconcile_token', TOKEN);
         await refreshData();
-      } catch (e) { showMsg('loginMsg', e.message || e, 'err'); }
+      } catch (e) {
+        showMsg('loginMsg', e.message || e, 'err');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Đăng nhập'; }
+      }
     }
 
 
