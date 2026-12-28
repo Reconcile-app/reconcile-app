@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿ <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <title>Trợ Lý Đối Chiếu TMĐT</title>
+
+
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <style>
     :root {
       --bg: #f4f6fb;
@@ -22,7 +22,9 @@
       --info-bg: #eef2ff; --info-tx: #4338ca;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: 'Times New Roman', Times, Georgia, serif; background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 42%, #f1f5f9 100%); min-height: 100vh; color: var(--text); font-size: 15.5px; line-height: 1.5; } button, input, select, textarea { font-family: 'Times New Roman', Times, Georgia, serif; }
+
+
+    body { margin: 0; font-family: 'Times New Roman', Times, Georgia, serif; background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 42%, #f1f5f9 100%); min-height: 100vh; color: var(--text); font-size: 15.5px; line-height: 1.5; }
     .hidden { display: none !important; }
 
 
@@ -93,8 +95,6 @@
     .report-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 
-
-
     .msg { padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-top: 10px; white-space: pre-wrap; line-height: 1.5; }
 
 
@@ -104,17 +104,12 @@
     .msg-info { background: var(--info-bg); color: var(--info-tx); }
 
 
-    .login-wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: linear-gradient(135deg, #EEF4FB 0%, #F5F3FF 52%, #F8FAFC 100%); z-index: 40; overflow-y: auto; }
-    .login-card { width: 100%; max-width: 400px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px 28px 26px; box-shadow: 0 18px 40px -18px rgba(30, 58, 95, 0.22), 0 4px 12px rgba(30, 58, 95, 0.06); }
-    .login-badge { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 16px; background: linear-gradient(135deg, #DBEAFE, #EDE9FE); display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.16); }
-    .login-card .field { margin-bottom: 14px; }
-    .login-card .field label { font-size: 12.5px; color: #334155; margin-bottom: 6px; }
-    .login-card input { border-radius: 11px; padding: 11px 13px; border: 1px solid #cbd5e1; background: #f8fafc; transition: border-color .15s, box-shadow .15s, background .15s; width: 100%; box-sizing: border-box; font-size: 14px; }
-    .login-card input:focus { outline: none; background: #fff; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16); }
-    .login-btn { border-radius: 11px; padding: 12px 16px; font-size: 14.5px; font-weight: 700; letter-spacing: 0.01em; background: linear-gradient(135deg, #4F46E5, #6366F1); border: 0; color: #fff; box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.5); transition: transform .1s, box-shadow .15s, opacity .15s; cursor: pointer; }
-    .login-btn:hover { box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.62); }
-    .login-btn:active { transform: translateY(1px); }
-    .login-btn:disabled { opacity: 0.65; cursor: wait; }
+    .login-wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #EEF4FB 0%, #F5F3FF 52%, #F8FAFC 100%); padding: 16px; z-index: 100; }
+    .login-card { width: 100%; max-width: 420px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 28px 24px; box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08); }
+    .login-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #eef2ff; color: #4338ca; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    .login-btn { width: 100%; background: var(--primary); color: #fff; border: 0; border-radius: 10px; padding: 11px 16px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .login-btn:hover { background: var(--primary-dark); }
+    .login-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
     .hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
@@ -139,8 +134,27 @@
     .subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
     .subtab { border: 1px solid var(--border); background: #fff; color: var(--muted); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .subtab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .rc-sticky-bar { position: sticky; top: 52px; z-index: 15; background: #fff; margin: -16px -16px 12px; padding: 12px 16px 8px; border-bottom: 1px solid var(--border); border-radius: 14px 14px 0 0; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+    .rc-sticky-bar .subtabs { margin-bottom: 4px; padding-bottom: 4px; }
+    .rc-quick-bar { display: flex; gap: 6px; align-items: center; overflow-x: auto; padding: 4px 0 2px; }
+    .rc-quick-bar:empty { display: none; }
+    .rc-qlabel { font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; margin-right: 2px; }
+    .rc-qchip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: #f8fafc; border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 600; color: #1e293b; white-space: nowrap; }
+    .rc-qchip.is-done { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .rc-qchip.is-running { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+    .rc-qchip.is-err { background: #fef2f2; border-color: #fecaca; color: #991b1b; cursor: pointer; }
+    .rc-qchip a { text-decoration: none; color: inherit; }
+    .rc-qchip a:hover { text-decoration: underline; }
+    .rc-qdl { border-left: 1px solid rgba(6,95,70,0.28); padding-left: 6px; margin-left: 2px; font-size: 11.5px; font-weight: 700; color: #047857 !important; }
+    .rc-checks { margin: 8px 0 10px; border: 1px solid rgba(16,185,129,0.28); background: rgba(255,255,255,0.82); border-radius: 8px; padding: 6px 10px; font-size: 12px; }
+    .rc-checks summary { cursor: pointer; font-weight: 600; color: #065f46; user-select: none; list-style: none; }
+    .rc-checks summary::-webkit-details-marker { display: none; }
+    .rc-checks ul { margin: 6px 0 2px 16px; padding: 0; line-height: 1.55; color: #1f2937; }
+    .rc-checks li { margin-bottom: 2px; }
     .file-chip { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--border); background: #f8fafc; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: 13px; }
     .drop-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+
+
     .ai-card { margin-top: 10px; background: #fafbfe; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; color: #1f2937; font-size: 13.5px; line-height: 1.6; }
     .ai-intro { margin: 0 0 10px; color: #475569; font-size: 13px; }
     .ai-section { background: #ffffff; border: 1px solid #e5e7eb; border-left: 3px solid #6366f1; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
@@ -177,17 +191,18 @@
 
   <div id="loginView" class="login-wrap">
     <div class="login-card">
-      <div style="text-align:center;margin-bottom:22px">
-        <div class="login-badge">&#128202;</div>
-        <div style="font-weight:800;font-size:20px;color:#1E3A5F;letter-spacing:-0.01em">Trợ Lý Đối Chiếu TMĐT</div>
-        <div style="font-size:12.5px;color:#64748B;margin-top:4px">Hệ thống đối chiếu đa sàn &amp; sổ sách kế toán</div>
+      <div style="text-align:center;margin-bottom:14px">
+        <div style="font-size:28px;margin-bottom:4px">&#128202;</div>
+        <div class="login-badge">Bản GAS 1.2</div>
+        <div style="font-weight:800;font-size:18px">Trợ Lý Đối Chiếu TMĐT</div>
+        <div style="font-size:12px;color:var(--muted)">Bản Google Apps Script — Nhanh trên cả điện thoại</div>
       </div>
 
 
       <form id="loginForm" onsubmit="event.preventDefault(); doLogin();">
-        <div class="field"><label for="lgUser">Tài khoản hoặc Email</label><input id="lgUser" placeholder="Nhập tài khoản..." autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault();doLogin();}" autofocus /></div>
-        <div class="field"><label for="lgPass">Mật khẩu</label><input id="lgPass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();doLogin();}" /></div>
-        <button type="submit" id="btnLogin" class="btn btn-block login-btn">Đăng nhập</button>
+        <div class="field"><label>Tài khoản hoặc Email</label><input id="lgUser" placeholder="admin" autocomplete="username" autofocus onkeydown="if(event.key==='Enter'){event.preventDefault();doLogin();}" /></div>
+        <div class="field"><label>Mật khẩu</label><input id="lgPass" type="password" placeholder="••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();doLogin();}" /></div>
+        <button type="submit" id="btnLogin" class="login-btn">Đăng nhập</button>
         <div style="text-align:center;margin-top:12px">
           <button type="button" class="btn-sec btn-sm" style="border:0;background:none;color:var(--primary)" onclick="toggleOtp(true)">Quên mật khẩu Admin? Gửi OTP qua Email</button>
         </div>
@@ -252,6 +267,8 @@
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
+
+
             <strong>&#129302; Trợ lý AI Đối chiếu</strong>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
               <select id="aiMsgTarget" style="width:auto;padding:5px 8px;font-size:12px;border-radius:8px">
@@ -279,16 +296,21 @@
           <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:4px">
             <div class="field"><label>Hộ kinh doanh</label><select id="rcBiz"></select></div>
             <div class="field"><label>Kỳ đối chiếu (YYYY-MM)</label><input id="rcPeriod" placeholder="2026-11" value="2026-11" /></div>
+
+
             <div class="field"><label>Link / ID thư mục lưu kết quả (tùy chọn)</label><input id="rcOutFolder" placeholder="Mặc định: GAS_Doi_Chieu_TMDT_Source / Kết quả đối chiếu" /></div>
           </div>
         </div>
         <div class="card">
-          <div class="subtabs" id="rcSubtabs">
-            <button type="button" class="subtab active" data-ch="common" onclick="switchRcChannel('common')">Dùng chung</button>
-            <button type="button" class="subtab" data-ch="tiktok" onclick="switchRcChannel('tiktok')">TikTok</button>
-            <button type="button" class="subtab" data-ch="shopee" onclick="switchRcChannel('shopee')">Shopee</button>
-            <button type="button" class="subtab" data-ch="lazada" onclick="switchRcChannel('lazada')">Lazada</button>
-            <button type="button" class="subtab" data-ch="facebook" onclick="switchRcChannel('facebook')">Facebook</button>
+          <div class="rc-sticky-bar" id="rcStickyBar">
+            <div class="subtabs" id="rcSubtabs">
+              <button type="button" class="subtab active" data-ch="common" onclick="switchRcChannel('common')">Dùng chung</button>
+              <button type="button" class="subtab" data-ch="tiktok" onclick="switchRcChannel('tiktok')">TikTok</button>
+              <button type="button" class="subtab" data-ch="shopee" onclick="switchRcChannel('shopee')">Shopee</button>
+              <button type="button" class="subtab" data-ch="lazada" onclick="switchRcChannel('lazada')">Lazada</button>
+              <button type="button" class="subtab" data-ch="facebook" onclick="switchRcChannel('facebook')">Facebook</button>
+            </div>
+            <div class="rc-quick-bar" id="rcQuickBar"></div>
           </div>
           <div id="rcChannelHint" style="font-size:12px;color:var(--muted);margin-bottom:8px"></div>
           <div class="drop-row">
@@ -299,19 +321,24 @@
           </div>
           <div id="rcUploadMsg"></div>
           <div id="rcFileList" style="margin-top:10px"></div>
+
+
           <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0 6px;font-size:13.5px;color:#334155">
-              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="rcAutoAiBank" style="width:auto;margin:0" /> Tự chạy AI phân loại sao kê sau khi đối chiếu</label>
-              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="rcAutoAiMismatch" style="width:auto;margin:0" /> Tự chạy AI soi lỗi lệch sau khi đối chiếu</label>
-            </div>
-            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="rcAutoAiBank" style="width:auto;margin:0" /> Tự chạy AI phân loại sao kê sau khi đối chiếu</label>
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="rcAutoAiMismatch" style="width:auto;margin:0" /> Tự chạy AI soi lỗi lệch sau khi đối chiếu</label>
+          </div>
+
+
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap">
             <button type="button" class="btn btn-sec btn-sm" onclick="clearRcCurrentChannel()">Xóa file tab này</button>
-            <button type="button" class="btn btn-ok" id="btnRunRc" onclick="runRcNow()">&#9654; Chạy đối chiếu &amp; xuất Google Sheets</button>
+
+
+<button type="button" class="btn btn-ok" id="btnRunRc" onclick="runRcNow()">&#9654; Chạy đối chiếu sàn đang chọn</button>
+            <button type="button" class="btn" id="btnRunRcAll" onclick="runRcAllChannels()">&#9889; Chạy song song tất cả sàn đã nạp</button>
           </div>
           <div id="rcResultBox"></div>
         </div>
       </section>
-
-
 
 
       <section id="tab-reports" class="hidden">
@@ -368,8 +395,14 @@
           <div class="field">
             <label>Model</label>
             <select id="aiModel">
-              <option value="gemini-3.8-flash">gemini-3.8-flash (Khuyên dùng, mới nhất)</option>
-            <option value="gemini-2.5-flash">gemini-2.5-flash (Dự phòng ổn định)</option>
+
+
+
+
+<option value="gemini-2.5-flash">gemini-2.5-flash (Khuyên dùng, ổn định)</option>
+
+
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Nhanh, tiết kiệm hạn mức)</option>
             </select>
           </div>
           <div class="field">
@@ -476,7 +509,13 @@
 
     function $(id) { return document.getElementById(id); }
     function fmtMoney(n) { return (Number(n) || 0).toLocaleString('vi-VN') + ' đ'; }
-    function showLoading(on) { $('loader').classList.toggle('hidden', !on); }
+
+
+    let PENDING_CALLS = 0;
+    function showLoading(on) {
+      PENDING_CALLS = Math.max(0, PENDING_CALLS + (on ? 1 : -1));
+      $('loader').classList.toggle('hidden', PENDING_CALLS === 0);
+    }
     function showMsg(elId, text, type) {
       const el = $(elId);
       if (!el) return;
@@ -489,21 +528,52 @@
       const s = String(u || '').trim();
       return /^https?:\/\/[^\s]+$/i.test(s) ? s : '';
     }
-    // Dán đường link Web App Apps Script (kết thúc bằng /exec) vào đây khi đưa file này lên GitHub Pages / Cloudflare Pages:
+
+
+
+
+    /**
+     * KIẾN TRÚC XỬ LÝ DỮ LIỆU & HIỆU NĂNG (BẢN MỚI NHẤT):
+     * 1. SheetJS (xlsx.full.min.js): Tích hợp trực tiếp tại client, phân tích cú pháp Excel/CSV ngay trên máy người dùng, loại bỏ nghẽn tài nguyên Apps Script khi nạp nhiều tab song song.
+     * 2. DRIVE_QUEUE (MAX_DRIVE_CONCURRENT = 2): Hàng đợi điều tiết tải Drive tránh nghẽn luồng; ưu tiên apiDownloadDriveFileRaw kết hợp client SheetJS (tự động fallback về apiParseDriveFileById với Google Sheets gốc).
+     * 3. Trực tiếp gửi payload { headers, rows, extraSheets } tại runRcNow(): Xử lý bộ nhớ trực tiếp trên client, không sinh file rác TEMP_RC_CACHE_*.json trên Google Drive.
+     */
+    // Dán đường link Web App Apps Script (kết thúc bằng /exec) vào đây khi đưa file này lên Cloudflare Pages / GitHub Pages:
+
+
+
+
     const API_URL = 'https://script.google.com/macros/s/AKfycbx3ie3Dq3kErMzzKRJwEUS-H_0Slr4WnPFZufnBnLTwehBliEFYlqEau2HD5dbSkHAg-Q/exec';
 
+
+
+
+
+
     function call(fn, ...args) {
+
+
       showLoading(true);
+
+
       // Nếu mở trực tiếp bên trong Apps Script thì vẫn chạy được bình thường
+
+
       if (typeof google !== 'undefined' && google.script && google.script.run) {
+
+
         return new Promise((resolve, reject) => {
+
+
           google.script.run
+
+
             .withSuccessHandler(res => { showLoading(false); resolve(res); })
             .withFailureHandler(err => { showLoading(false); reject(new Error(err && err.message ? err.message : String(err))); })
             [fn](...args);
         });
       }
-      // Chế độ Web App độc lập (GitHub Pages / Cloudflare Pages) — KHÔNG còn thanh cảnh báo Google
+      // Chế độ Web App độc lập (Cloudflare Pages / GitHub Pages) — KHÔNG còn thanh cảnh báo Google
       if (!API_URL || API_URL.indexOf('https://script.google.com/') !== 0) {
         showLoading(false);
         return Promise.reject(new Error('Chưa gắn đường link API_URL của Apps Script trong tệp index.html.'));
@@ -527,6 +597,8 @@
         throw (err instanceof Error ? err : new Error(String(err)));
       });
     }
+
+
     function toggleOtp(show) {
       $('loginForm').classList.toggle('hidden', show);
       $('otpForm').classList.toggle('hidden', !show);
@@ -536,7 +608,7 @@
 
     async function doLogin() {
       const btn = $('btnLogin');
-      if (btn && btn.disabled) return;
+      const origText = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Đang đăng nhập...'; }
       try {
         const res = await call('apiLogin', $('lgUser').value, $('lgPass').value);
@@ -544,10 +616,8 @@
         TOKEN = res.token;
         localStorage.setItem('gas_reconcile_token', TOKEN);
         await refreshData();
-      } catch (e) {
-        showMsg('loginMsg', e.message || e, 'err');
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = 'Đăng nhập'; }
+      } catch (e) { showMsg('loginMsg', e.message || e, 'err'); } finally {
+        if (btn) { btn.disabled = false; btn.textContent = origText || 'Đăng nhập'; }
       }
     }
 
@@ -555,7 +625,10 @@
     async function requestOtp() {
       try {
         const res = await call('apiRequestAdminOtp');
-        if (res.ok) showMsg('loginMsg', `Đã gửi mã OTP 6 số về ${res.masked_email}. Kiểm tra hộp thư đến / Spam.`, 'ok');
+
+
+        if (!res.ok) return showMsg('loginMsg', res.error || 'Không thể gửi mã OTP.', 'err');
+        showMsg('loginMsg', `Đã gửi mã OTP 6 số về ${res.masked_email}. Kiểm tra hộp thư đến / Spam.`, 'ok');
       } catch (e) { showMsg('loginMsg', e.message || e, 'err'); }
     }
 
@@ -581,8 +654,6 @@
 
 
     function switchTab(tab) {
-
-
       ['dash', 'reconcile', 'reports', 'audit', 'admin'].forEach(t => {
         $('tab-' + t).classList.toggle('hidden', t !== tab);
       });
@@ -628,6 +699,8 @@
         $('rfBiz').value = $('fBiz').value;
       } else {
         $('fPeriod').value = $('rfPeriod').value;
+
+
         $('fBiz').value = $('rfBiz').value;
       }
       renderDashboard();
@@ -692,10 +765,10 @@
 
     function filteredReports() {
       const p = $('fPeriod').value, b = $('fBiz').value;
-      return (STATE?.reports || []).filter(r =>
-        (!p || String(r.period).slice(0, 7) === p) &&
-        (!b || String(r.business_id) === b)
-      );
+      return (STATE?.reports || []).filter(r => {
+        return (!p || String(r.period).slice(0, 7) === p) &&
+               (!b || String(r.business_id) === b);
+      });
     }
 
 
@@ -738,11 +811,8 @@
           ${r.note ? `<div class="report-note">${esc(r.note)}</div>` : ''}
           <div class="report-actions">
             ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Mở Google Sheets ↗</a>` : ''}
-            ${url ? `<button class="btn btn-ai-soft btn-sm" onclick="runAiBankClassify('${esc(r.id)}','${esc(url)}','${esc(r.business_id)}')">AI Phân loại sao kê</button>` : ''}
-            ${url ? `<button class="btn btn-ai-soft btn-sm" onclick="runAiMismatch('${esc(r.id)}','${esc(url)}','${esc(r.business_id)}')">AI Soi lỗi lệch</button>` : ''}
             ${canEdit ? `<button class="btn btn-sec btn-sm" onclick="openReportModal('${esc(r.id)}')">Cập nhật trạng thái</button>` : ''}
           </div>
-          <div id="aiRep_${esc(r.id)}" class="ai-inline-out"></div>
         </div>`;
       }).join('') || '<div class="card" style="color:var(--muted)">Chưa có báo cáo cho bộ lọc này.</div>';
     }
@@ -804,6 +874,8 @@
         <div class="log-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <div>
             <b>${esc(b.display_name)}</b> <span class="pill ${b.active ? 'p-ok' : 'p-warn'}">${b.active ? 'Hoạt động' : 'Tạm ẩn'}</span>
+
+
             <div class="log-meta">Mã: ${esc(b.business_id)}${b.drive_folder_id ? ' • Drive: ' + esc(b.drive_folder_id) : ''}</div>
           </div>
           <button class="btn btn-sec btn-sm" onclick="openBizModal('${esc(b.business_id)}')">Sửa</button>
@@ -937,14 +1009,14 @@
     }
 
 
-    let LAST_AI_TEXT = '';
 
+
+    let LAST_AI_TEXT = '';
     function fmtInlineMd(s) {
       return esc(s)
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
         .replace(/`([^`]+)`/g, '<code>$1</code>');
     }
-
     function renderAiCard(raw) {
       const lines = String(raw || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const intro = [];
@@ -995,7 +1067,6 @@
       html += '</div>';
       return html;
     }
-
     function copyAiText() {
       if (!LAST_AI_TEXT) return;
       const clean = LAST_AI_TEXT.replace(/\*\*/g, '').replace(/^\s*\*\s+/gm, '• ');
@@ -1004,7 +1075,21 @@
         if (b) { const old = b.textContent; b.textContent = 'Đã chép!'; setTimeout(() => { b.textContent = old; }, 1600); }
       }).catch(() => {});
     }
-
+    function aiCatPillClass_(cat) {
+      const c = String(cat || '').toLowerCase();
+      if (c.includes('ck trước')) return 'ai-pill-pre';
+      if (c.includes('nội bộ')) return 'ai-pill-int';
+      if (c.includes('hoàn tiền') || c.includes('đối soát')) return 'ai-pill-ref';
+      if (c.includes('tiền sàn')) return 'ai-pill-pay';
+      return 'ai-pill-err';
+    }
+    function syncAiUsage_(res) {
+      if (res && typeof res.used_today !== 'undefined' && STATE && STATE.ai) {
+        STATE.ai.used_today = res.used_today;
+        STATE.ai.daily_limit = res.daily_limit;
+        updateAiBanner(STATE.ai);
+      }
+    }
     async function runAiExplain() {
       const btn = $('btnAi');
       const copyBtn = $('btnCopyAi');
@@ -1017,35 +1102,13 @@
         LAST_AI_TEXT = res.text || '';
         $('aiOutput').innerHTML = renderAiCard(LAST_AI_TEXT);
         if (copyBtn && LAST_AI_TEXT) copyBtn.classList.remove('hidden');
-        if (STATE && STATE.ai) {
-          STATE.ai.used_today = res.used_today;
-          STATE.ai.daily_limit = res.daily_limit;
-          updateAiBanner(STATE.ai);
-        }
+        syncAiUsage_(res);
       } catch (e) {
         showMsg('aiOutput', e.message || e, 'err');
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = 'Giải trình ngắn'; }
       }
     }
-
-    function aiCatPillClass_(cat) {
-      const c = String(cat || '').toLowerCase();
-      if (c.includes('ck trước')) return 'ai-pill-pre';
-      if (c.includes('nội bộ')) return 'ai-pill-int';
-      if (c.includes('hoàn tiền') || c.includes('đối soát')) return 'ai-pill-ref';
-      if (c.includes('tiền sàn')) return 'ai-pill-pay';
-      return 'ai-pill-err';
-    }
-
-    function syncAiUsage_(res) {
-      if (res && typeof res.used_today !== 'undefined' && STATE && STATE.ai) {
-        STATE.ai.used_today = res.used_today;
-        STATE.ai.daily_limit = res.daily_limit;
-        updateAiBanner(STATE.ai);
-      }
-    }
-
     async function runAiDraft() {
       const btn = $('btnAiDraft');
       const copyBtn = $('btnCopyAi');
@@ -1066,7 +1129,6 @@
         if (btn) { btn.disabled = false; btn.textContent = 'Soạn tin nhắn nhắc'; }
       }
     }
-
     async function runAiBankClassify(targetId, sheetUrl, businessId) {
       const boxId = 'aiRep_' + targetId;
       const box = $(boxId);
@@ -1097,7 +1159,6 @@
         showMsg(boxId, e.message || e, 'err');
       }
     }
-
     async function runAiMismatch(targetId, sheetUrl, businessId) {
       const boxId = 'aiRep_' + targetId;
       const box = $(boxId);
@@ -1135,14 +1196,12 @@
       lazada: { active: 0, done: 0, total: 0 },
       facebook: { active: 0, done: 0, total: 0 }
     };
-    const RC_TAB_STATUS = {
-      common: { text: '', kind: '' },
-      tiktok: { text: '', kind: '' },
-      shopee: { text: '', kind: '' },
-      lazada: { text: '', kind: '' },
-      facebook: { text: '', kind: '' }
-    };
-    const RC_CHANNEL_LABELS = { common: 'Dùng chung', tiktok: 'TikTok', shopee: 'Shopee', lazada: 'Lazada', facebook: 'Facebook' };
+    const RC_TAB_STATUS = { common: { text: '', kind: '' }, tiktok: { text: '', kind: '' }, shopee: { text: '', kind: '' }, lazada: { text: '', kind: '' }, facebook: { text: '', kind: '' } };
+
+
+    const RC_RUNNING = { tiktok: false, shopee: false, lazada: false, facebook: false };
+    const RC_RESULTS = {};
+    const RC_RESULT_ORDER = [];
     const RC_HINTS = {
       common: 'Nạp các file dùng chung: AMIS Doanh thu, AMIS Giảm giá, AMIS Trả lại, AMIS Mua hàng, eShop, Sao kê ngân hàng, eTax Mobile.',
       tiktok: 'Nạp file riêng TikTok: Tiền về / Quyết toán, Vận đơn, và file Excel Tổng hợp hóa đơn phí sàn.',
@@ -1151,35 +1210,73 @@
       facebook: 'Nạp file riêng Facebook (VTP / SPX): Đối soát vận đơn, tiền về, và chi phí quảng cáo/vận chuyển.'
     };
 
+
     function setRcTabStatus_(ch, text, kind) {
-      if (!RC_TAB_STATUS[ch]) RC_TAB_STATUS[ch] = { text: '', kind: '' };
-      RC_TAB_STATUS[ch].text = text || '';
-      RC_TAB_STATUS[ch].kind = kind || '';
+      if (RC_TAB_STATUS[ch]) {
+        RC_TAB_STATUS[ch].text = text || '';
+        RC_TAB_STATUS[ch].kind = kind || '';
+      }
       if (RC_CHANNEL === ch) {
-        showMsg('rcUploadMsg', RC_TAB_STATUS[ch].text, RC_TAB_STATUS[ch].kind || 'info');
+        showMsg('rcUploadMsg', text, kind);
       }
     }
 
+
+
+
+    function syncRcRunBtn_() {
+      const btn = $('btnRunRc');
+      const btnAll = $('btnRunRcAll');
+      const readyCount = ['tiktok', 'shopee', 'lazada', 'facebook'].filter(ch => (RC_FILES[ch] || []).length > 0 && !RC_RUNNING[ch]).length;
+      if (RC_CHANNEL === 'common') {
+        if (btn) btn.style.display = 'none';
+        if (btnAll) {
+          btnAll.style.display = '';
+          btnAll.textContent = readyCount > 0
+            ? `⚡ Chạy song song tất cả sàn đã nạp (${readyCount} sàn)`
+            : '⚡ Chạy song song tất cả sàn đã nạp';
+        }
+      } else {
+        if (btnAll) btnAll.style.display = 'none';
+        if (btn) {
+          btn.style.display = '';
+          const isBusy = !!RC_RUNNING[RC_CHANNEL];
+          btn.disabled = isBusy;
+          const chLabel = (RC_CHANNEL_LABELS && RC_CHANNEL_LABELS[RC_CHANNEL]) ? RC_CHANNEL_LABELS[RC_CHANNEL] : RC_CHANNEL;
+          btn.textContent = isBusy
+            ? `⏳ Đang đối chiếu ${chLabel}...`
+            : `▶ Chạy đối chiếu ${chLabel}`;
+        }
+      }
+    }
     function updateRcTabBadges_() {
+      const labels = { common: 'Dùng chung', tiktok: 'TikTok', shopee: 'Shopee', lazada: 'Lazada', facebook: 'Facebook' };
       document.querySelectorAll('#rcSubtabs .subtab').forEach(b => {
         const ch = b.dataset.ch;
-        const cnt = (RC_FILES[ch] || []).length;
+        const base = labels[ch] || ch;
         const up = RC_UPLOADS[ch] || { active: 0, done: 0, total: 0 };
-        const base = RC_CHANNEL_LABELS[ch] || ch;
-        if (up.active > 0) {
+        const cnt = (RC_FILES[ch] || []).length;
+        if (RC_RUNNING[ch]) {
+          b.textContent = `${base} (⏳ đang chạy...)`;
+        } else if (up.active > 0) {
           b.textContent = `${base} (${up.done}/${up.total} đang tải...)`;
+        } else if (RC_RESULTS[ch] && RC_RESULTS[ch].state === 'done') {
+          b.textContent = `${base} (✓${cnt > 0 ? ' ' + cnt : ''})`;
         } else {
           b.textContent = base + (cnt > 0 ? ` (${cnt})` : '');
         }
       });
+      syncRcRunBtn_();
     }
     function switchRcChannel(ch) {
       RC_CHANNEL = ch;
       document.querySelectorAll('#rcSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.ch === ch));
       $('rcChannelHint').textContent = RC_HINTS[ch] || '';
-      renderRcFiles();
       const st = RC_TAB_STATUS[ch] || { text: '', kind: '' };
-      showMsg('rcUploadMsg', st.text, st.kind || 'info');
+      showMsg('rcUploadMsg', st.text, st.kind);
+      renderRcFiles();
+      syncRcRunBtn_();
+      renderRcResults_();
     }
     function renderRcFiles() {
       const list = RC_FILES[RC_CHANNEL] || [];
@@ -1208,7 +1305,9 @@
         <div class="file-chip" style="flex-wrap:wrap">
           <div style="flex:1;min-width:200px">
             <b>${esc(f.fileName)}</b>
-            <div class="hint">${f.rowCount || 0} dòng (${esc(f.sheetName || '')}) • Nguồn: ${f.source === 'drive' ? 'Drive' : (f.source === 'local' ? 'Máy tính (đọc nhanh)' : 'Máy tính')}</div>
+
+
+            <div class="hint">${f.rowCount || 0} dòng (${esc(f.sheetName || '')}) • Nguồn: ${f.source === 'drive' ? (f.fromCache ? 'Drive ⚡Cache' : 'Drive') : 'Máy tính'}</div>
           </div>
           <select style="width:auto;max-width:220px;padding:5px 8px;font-size:12px" onchange="changeRcFileRole(${idx}, this.value)">
             ${roleOpts.map(([k, lbl]) => `<option value="${k}" ${f.role === k ? 'selected' : ''}>${lbl}</option>`).join('')}
@@ -1224,8 +1323,6 @@
     }
     function removeRcFile(idx) {
       RC_FILES[RC_CHANNEL].splice(idx, 1);
-
-
       renderRcFiles();
       updateRcTabBadges_();
     }
@@ -1233,7 +1330,7 @@
       RC_FILES[RC_CHANNEL] = [];
       renderRcFiles();
       updateRcTabBadges_();
-      setRcTabStatus_(RC_CHANNEL, '', 'info');
+      setRcTabStatus_(RC_CHANNEL, '', '');
     }
     function readFileBase64_(file) {
       return new Promise((resolve, reject) => {
@@ -1246,6 +1343,8 @@
         reader.readAsDataURL(file);
       });
     }
+
+
     function xlClean_(v) {
       if (v === null || v === undefined) return '';
       if (v instanceof Date && !isNaN(v.getTime())) {
@@ -1333,7 +1432,6 @@
           dataStart++;
         }
       }
-      // Trim trailing empty columns
       while (headers.length > 0 && !headers[headers.length - 1]) headers.pop();
       const rows = [];
       for (let r = dataStart; r < raw.length; r++) {
@@ -1423,11 +1521,9 @@
       for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
       return bytes;
     }
-
-    // Hàng đợi chung duy nhất cho các yêu cầu lấy file từ Google Drive (chống nghẽn Apps Script khi bấm nhiều tab cùng lúc)
     const DRIVE_QUEUE = [];
     let DRIVE_ACTIVE = 0;
-    const MAX_DRIVE_CONCURRENT = 2;
+    const MAX_DRIVE_CONCURRENT = 6;
     function enqueueDriveTask_(fn) {
       return new Promise((resolve, reject) => {
         DRIVE_QUEUE.push({ fn, resolve, reject });
@@ -1444,7 +1540,6 @@
         });
       }
     }
-
     async function handleRcUpload(fileList) {
       if (!fileList || !fileList.length) return;
       const files = Array.from(fileList);
@@ -1457,7 +1552,6 @@
       if ($('rcFileInput')) $('rcFileInput').value = '';
       updateRcTabBadges_();
       setRcTabStatus_(targetTab, 'Đang đọc nhanh ' + total + ' file ngay trên máy vào tab "' + tabLabel + '"...', 'info');
-
       let okCnt = 0;
       const errs = [];
       await Promise.all(files.map(async (file) => {
@@ -1485,7 +1579,6 @@
           updateRcTabBadges_();
         }
       }));
-
       if (up.active === 0) { up.done = 0; up.total = 0; }
       updateRcTabBadges_();
       if (RC_CHANNEL === targetTab) renderRcFiles();
@@ -1499,12 +1592,12 @@
       const tabLabel = RC_CHANNEL_LABELS[targetTab] || targetTab;
       const url = $('rcDriveUrl').value.trim();
       if (!url) return setRcTabStatus_(targetTab, 'Hãy dán link file hoặc thư mục Google Drive trước.', 'err');
-      const up = RC_UPLOADS[targetTab] || (RC_UPLOADS[targetTab] = { active: 0, done: 0, total: 0 });
-      up.active += 1;
-      up.total += 1;
       $('rcDriveUrl').value = '';
+      const up = RC_UPLOADS[targetTab] || (RC_UPLOADS[targetTab] = { active: 0, done: 0, total: 0 });
+      up.active++;
+      up.total++;
       updateRcTabBadges_();
-      setRcTabStatus_(targetTab, 'Đang quét danh sách file Drive cho tab "' + tabLabel + '"...', 'info');
+      setRcTabStatus_(targetTab, 'Đang quét danh sách file từ Google Drive cho tab "' + tabLabel + '"...', 'info');
       try {
         let listed = null;
         try {
@@ -1525,8 +1618,8 @@
           up.total += driveFiles.length;
           updateRcTabBadges_();
           setRcTabStatus_(targetTab, 'Đang tải ' + driveFiles.length + ' file từ Drive vào tab "' + tabLabel + '" (0/' + driveFiles.length + ') — tự xếp hàng chống nghẽn nên chuyển tab thoải mái!', 'info');
-
           let okCnt = 0;
+          let cacheCnt = 0;
           const errs = [];
           await Promise.all(driveFiles.map(async (df) => {
             try {
@@ -1539,15 +1632,14 @@
                       const bytes = b64ToUint8_(raw.base64);
                       return xlParseArrayBuffer_(raw.fileName || df.name, bytes, targetTab, 'drive');
                     }
-                  } catch (eRaw) {
-                    // Fallback về hàm parse cũ trên server nếu chưa cập nhật apiDownloadDriveFileRaw
-                  }
+                  } catch (eRaw) {}
                 }
                 return await call('apiParseDriveFileById', TOKEN, targetTab, df.id, '');
               });
               if (parsed && parsed.ok) {
                 RC_FILES[targetTab].push(parsed);
                 okCnt++;
+                if (parsed.fromCache) cacheCnt++;
                 if (RC_CHANNEL === targetTab) renderRcFiles();
               } else {
                 errs.push('Không đọc được "' + (df.name || df.id) + '"');
@@ -1563,12 +1655,13 @@
               }
             }
           }));
-
           if (up.active === 0) { up.done = 0; up.total = 0; }
           updateRcTabBadges_();
           if (RC_CHANNEL === targetTab) renderRcFiles();
           const msgs = [];
-          if (okCnt > 0) msgs.push('Đã nạp xong ' + okCnt + '/' + driveFiles.length + ' file từ Google Drive vào tab "' + tabLabel + '".');
+          const skipNote = (listed && listed.skippedCount > 0) ? (' (đã tự bỏ qua ' + listed.skippedCount + ' file mẫu/báo cáo)') : '';
+          const cacheNote = cacheCnt > 0 ? (' · ' + cacheCnt + ' file đọc tức thì từ ⚡Cache') : '';
+          if (okCnt > 0) msgs.push('Đã nạp xong ' + okCnt + '/' + driveFiles.length + ' file từ Google Drive vào tab "' + tabLabel + '"' + cacheNote + skipNote + '.');
           if (errs.length > 0) msgs.push(errs.join('\n'));
           setRcTabStatus_(targetTab, msgs.join('\n'), errs.length > 0 && okCnt === 0 ? 'err' : (errs.length > 0 ? 'warn' : 'ok'));
           return;
@@ -1591,81 +1684,201 @@
         setRcTabStatus_(targetTab, e.message || e, 'err');
       }
     }
-    async function runRcNow() {
 
 
-      let targetCh = RC_CHANNEL;
+    function clearRcResults() {
+      Object.keys(RC_RESULTS).forEach(k => { if (!RC_RUNNING[k]) delete RC_RESULTS[k]; });
+      for (let i = RC_RESULT_ORDER.length - 1; i >= 0; i--) {
+        if (!RC_RESULTS[RC_RESULT_ORDER[i]]) RC_RESULT_ORDER.splice(i, 1);
+      }
+      renderRcResults_();
+      updateRcTabBadges_();
+    }
+
+
+    function rcCheckDot_(status) {
+      const s = String(status || '').toLowerCase();
+      if (s.includes('lỗi') || s.includes('fail') || s.includes('err') || s.includes('lệch') || s.includes('thiếu')) return '🔴';
+      if (s.includes('cảnh') || s.includes('warn') || s.includes('lưu ý') || s.includes('kiểm tra') || s.includes('chú ý')) return '🟡';
+      return '🟢';
+    }
+    function renderRcQuickBar_() {
+      const qb = $('rcQuickBar');
+      if (!qb) return;
+      const allKeys = RC_RESULT_ORDER.filter(k => !!RC_RESULTS[k]);
+      if (!allKeys.length) { qb.innerHTML = ''; return; }
+      const chips = allKeys.map(ch => {
+        const it = RC_RESULTS[ch];
+        const chName = (RC_CHANNEL_LABELS && RC_CHANNEL_LABELS[ch]) ? RC_CHANNEL_LABELS[ch] : ch.toUpperCase();
+        if (it.state === 'running') {
+          return `<span class="rc-qchip is-running">⏳ ${esc(chName)}...</span>`;
+        }
+        if (it.state === 'error') {
+          return `<span class="rc-qchip is-err" onclick="switchRcChannel('${esc(ch)}')" title="Bấm xem lỗi">✕ ${esc(chName)}</span>`;
+        }
+        const rep = it.report || {};
+        const repUrl = safeUrl(rep.url);
+        const xlsxUrl = rep.id ? `https://docs.google.com/spreadsheets/d/${encodeURIComponent(rep.id)}/export?format=xlsx` : '';
+        return `<span class="rc-qchip is-done">`
+          + (repUrl ? `<a href="${esc(repUrl)}" target="_blank" rel="noopener noreferrer" title="Mở Google Sheets ${esc(chName)}">✓ ${esc(chName)} ↗</a>` : `<span>✓ ${esc(chName)}</span>`)
+          + (xlsxUrl ? `<a class="rc-qdl" href="${esc(xlsxUrl)}" target="_blank" rel="noopener noreferrer" title="Tải file Excel (.xlsx)">↓ .xlsx</a>` : '')
+          + `</span>`;
+      }).join('');
+      qb.innerHTML = `<span class="rc-qlabel">Kết quả nhanh:</span>` + chips;
+    }
+    function renderRcResults_() {
+      renderRcQuickBar_();
+      const box = $('rcResultBox');
+      if (!box) return;
+      const allKeys = RC_RESULT_ORDER.filter(k => !!RC_RESULTS[k]);
+      const keys = RC_CHANNEL === 'common'
+        ? allKeys
+        : allKeys.filter(k => k === RC_CHANNEL);
+      if (!keys.length) { box.innerHTML = ''; return; }
+      const doneCount = keys.filter(k => RC_RESULTS[k].state === 'done').length;
+      const runCount = keys.filter(k => RC_RESULTS[k].state === 'running').length;
+      const header = RC_CHANNEL === 'common'
+        ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 6px">`
+          + `<div style="font-size:13px;font-weight:600;color:var(--ink)">Tổng hợp kết quả các sàn (${doneCount} hoàn tất${runCount ? ` · ${runCount} đang chạy song song` : ''}) — mở Sheets kiểm tra trước hoặc tải Excel:</div>`
+          + `<button type="button" class="btn btn-sec btn-sm" onclick="clearRcResults()">Ẩn kết quả đã xong</button>`
+          + `</div>`
+        : `<div style="margin:10px 0 6px"></div>`;
+      const cards = keys.map(ch => {
+        const it = RC_RESULTS[ch];
+        const chName = (RC_CHANNEL_LABELS && RC_CHANNEL_LABELS[ch]) ? RC_CHANNEL_LABELS[ch] : ch.toUpperCase();
+        if (it.state === 'running') {
+          return `<div class="msg msg-info" style="margin-bottom:8px"><b>⏳ ${esc(chName)} (${esc(it.periodLabel || '')}):</b> Đang chạy đối chiếu đa trục &amp; xuất Google Sheets 4 sheet chuẩn mẫu... (bạn có thể chuyển tab bấm chạy sàn khác ngay)</div>`;
+        }
+        if (it.state === 'error') {
+          return `<div class="msg msg-err" style="margin-bottom:8px"><b>✕ ${esc(chName)}:</b> ${esc(it.error || 'Lỗi không xác định')}</div>`;
+        }
+        const rep = it.report || {};
+        const repUrl = safeUrl(rep.url);
+        const xlsxUrl = rep.id ? `https://docs.google.com/spreadsheets/d/${encodeURIComponent(rep.id)}/export?format=xlsx` : '';
+        const tChecks = it.techChecks || [];
+        let okCnt = 0, warnCnt = 0;
+        const checksHtml = tChecks.map(c => {
+          const dot = rcCheckDot_(c.status);
+          if (dot === '🟢') okCnt++; else warnCnt++;
+          return `<li>${dot} <b>${esc(c.item)}:</b> ${esc(c.value)} — ${esc(c.status)}${c.note ? ` (${esc(c.note)})` : ''}</li>`;
+        }).join('');
+        const checksBlock = checksHtml
+          ? `<details class="rc-checks"><summary>📋 Chi tiết kiểm tra: ${okCnt}/${tChecks.length} mục đạt${warnCnt ? ` · ${warnCnt} lưu ý` : ''} — bấm xem chi tiết ▾</summary><ul>${checksHtml}</ul></details>`
+          : '';
+        const aiKey = 'rc_' + ch;
+        return `<div class="msg msg-ok" style="margin-bottom:8px">`
+          + `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">`
+          + `<b>✓ ${esc(chName)} (${esc(it.periodLabel || '')}) — Hoàn tất &amp; đã cập nhật tab Tổng quan!</b>`
+          + `<span style="font-size:11px;color:var(--muted)">${esc(it.finishedAt || '')}</span>`
+          + `</div>`
+          + checksBlock
+          + `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">`
+          + (repUrl ? `<a href="${esc(repUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Mở Google Sheets ↗</a>` : '')
+          + (xlsxUrl ? `<a href="${esc(xlsxUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ok btn-sm">&#11015; Tải Excel (.xlsx)</a>` : '')
+          + `<button type="button" class="btn btn-ai-soft btn-sm" onclick="runAiBankClassify('${esc(aiKey)}','${esc(repUrl)}','${esc(it.businessId || '')}')">AI Phân loại sao kê</button>`
+          + `<button type="button" class="btn btn-ai-soft btn-sm" onclick="runAiMismatch('${esc(aiKey)}','${esc(repUrl)}','${esc(it.businessId || '')}')">AI Soi lỗi lệch</button>`
+          + `</div>`
+          + `<div id="aiRep_${esc(aiKey)}" class="ai-inline-out"></div>`
+          + `</div>`;
+      }).join('');
+      box.innerHTML = header + cards;
+    }
+
+
+    async function runRcNow(overrideCh) {
+      let targetCh = overrideCh || RC_CHANNEL;
       if (targetCh === 'common') {
         const activeChannels = ['tiktok', 'shopee', 'lazada', 'facebook'].filter(ch => (RC_FILES[ch] || []).length > 0);
         if (activeChannels.length === 1) {
           targetCh = activeChannels[0];
+        } else if (activeChannels.length > 1) {
+          return runRcAllChannels();
         } else {
           return showMsg('rcResultBox', 'Vui lòng chọn tab sàn cụ thể (TikTok, Shopee, Lazada hoặc Facebook) trước khi chạy đối chiếu.', 'err');
         }
       }
+      if (RC_RUNNING[targetCh]) return;
       const periodYM = $('rcPeriod').value.trim() || '2026-11';
       const parts = periodYM.split('-');
       const periodLabel = parts.length === 2 ? (parts[1] + '/' + parts[0]) : periodYM;
-
-
-
-
       const mapRcEntry_ = (f, sc) => {
-        if (f.cacheId) return { role: f.role, cacheId: f.cacheId, fileName: f.fileName || '', sourceChannel: sc };
-        return { role: f.role, fileName: f.fileName || '', headers: f.headers || [], rows: f.rows || [], extraSheets: f.extraSheets || {}, sourceChannel: sc };
+        if (f.cacheId) return { role: f.role, cacheId: f.cacheId, fileName: f.fileName || '', sourceChannel: sc, source: f.source || '' };
+        return { role: f.role, fileName: f.fileName || '', headers: f.headers || [], rows: f.rows || [], extraSheets: f.extraSheets || {}, sourceChannel: sc, source: f.source || '' };
       };
       const commonEntries = (RC_FILES.common || []).map(f => mapRcEntry_(f, 'common'));
       const chEntries = (RC_FILES[targetCh] || []).map(f => mapRcEntry_(f, targetCh));
       const fileEntries = commonEntries.concat(chEntries);
-
-
       const commonBusy = (RC_UPLOADS.common && RC_UPLOADS.common.active > 0) ? RC_UPLOADS.common.active : 0;
       const chBusy = (RC_UPLOADS[targetCh] && RC_UPLOADS[targetCh].active > 0) ? RC_UPLOADS[targetCh].active : 0;
       if (commonBusy > 0 || chBusy > 0) {
-        return showMsg('rcResultBox', 'Đang còn ' + (commonBusy + chBusy) + ' file chưa tải xong ở tab Dùng chung hoặc "' + (RC_CHANNEL_LABELS[targetCh] || targetCh) + '". Chờ thanh đếm trên tên tab biến mất rồi bấm Chạy đối chiếu nhé.', 'warn');
+        RC_RESULTS[targetCh] = { state: 'error', periodLabel, error: 'Đang còn ' + (commonBusy + chBusy) + ' file chưa tải xong ở tab Dùng chung hoặc "' + (RC_CHANNEL_LABELS[targetCh] || targetCh) + '". Chờ thanh đếm trên tên tab biến mất rồi bấm chạy lại nhé.' };
+        if (!RC_RESULT_ORDER.includes(targetCh)) RC_RESULT_ORDER.push(targetCh);
+        return renderRcResults_();
       }
       if (!fileEntries.length) {
-        return showMsg('rcResultBox', 'Chưa có file hợp lệ để đối chiếu. Hãy nạp ít nhất 1 file ở tab Dùng chung hoặc tab sàn.', 'err');
+        RC_RESULTS[targetCh] = { state: 'error', periodLabel, error: 'Chưa có file hợp lệ để đối chiếu cho sàn này.' };
+        if (!RC_RESULT_ORDER.includes(targetCh)) RC_RESULT_ORDER.push(targetCh);
+        return renderRcResults_();
       }
-      showMsg('rcResultBox', 'Đang chạy đối chiếu đa trục & xuất Google Sheets chuẩn mẫu pastel...', 'info');
-
-
-      const runBtn = $('btnRunRc');
-      if (runBtn) runBtn.disabled = true;
+      const repBiz = $('rcBiz') ? $('rcBiz').value : '';
+      const outFolderId = $('rcOutFolder') ? $('rcOutFolder').value.trim() : '';
+      RC_RUNNING[targetCh] = true;
+      if (!RC_RESULT_ORDER.includes(targetCh)) RC_RESULT_ORDER.push(targetCh);
+      RC_RESULTS[targetCh] = { state: 'running', periodLabel, businessId: repBiz };
+      updateRcTabBadges_();
+      renderRcResults_();
       try {
         const res = await call('apiRunReconciliation', TOKEN, {
-          businessId: $('rcBiz').value,
+          businessId: repBiz,
           channel: targetCh,
           periodYM: periodYM,
           periodLabel: periodLabel,
-          outputFolderId: $('rcOutFolder').value.trim(),
+          outputFolderId: outFolderId,
           fileEntries: fileEntries
         });
         if (res && res.ok && res.report) {
-          const checksHtml = (res.techChecks || []).map(c => `<li><b>${esc(c.item)}:</b> ${esc(c.value)} — ${esc(c.status)} (${esc(c.note)})</li>`).join('');
+          const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          RC_RESULTS[targetCh] = {
+            state: 'done',
+            periodLabel,
+            businessId: repBiz,
+            report: res.report,
+            techChecks: res.techChecks || [],
+            finishedAt: nowStr
+          };
+          renderRcResults_();
           const repUrl = safeUrl(res.report.url);
-          const repBiz = $('rcBiz') ? $('rcBiz').value : '';
-          $('rcResultBox').innerHTML = `<div class="msg msg-ok"><b>Hoàn tất đối chiếu & đã lưu vào danh sách Báo cáo!</b><ul style="margin:6px 0 10px 18px;padding:0">${checksHtml}</ul><div style="display:flex;gap:6px;flex-wrap:wrap"><a href="${esc(repUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Mở báo cáo Google Sheets ↗</a><button class="btn btn-ai-soft btn-sm" onclick="runAiBankClassify('rc','${esc(repUrl)}','${esc(repBiz)}')">AI Phân loại sao kê</button><button class="btn btn-ai-soft btn-sm" onclick="runAiMismatch('rc','${esc(repUrl)}','${esc(repBiz)}')">AI Soi lỗi lệch</button></div><div id="aiRep_rc" class="ai-inline-out"></div></div>`;
+          const aiKey = 'rc_' + targetCh;
           const wantBank = $('rcAutoAiBank') && $('rcAutoAiBank').checked;
           const wantMis = $('rcAutoAiMismatch') && $('rcAutoAiMismatch').checked;
-          if (wantBank) runAiBankClassify('rc', repUrl, repBiz);
-          else if (wantMis) runAiMismatch('rc', repUrl, repBiz);
+          if (wantBank) runAiBankClassify(aiKey, repUrl, repBiz);
+          else if (wantMis) runAiMismatch(aiKey, repUrl, repBiz);
           refreshData().catch(() => {});
+        } else {
+          RC_RESULTS[targetCh] = { state: 'error', periodLabel, error: (res && res.error) || 'Không nhận được kết quả từ máy chủ.' };
+          renderRcResults_();
         }
       } catch (e) {
-        showMsg('rcResultBox', e.message || e, 'err');
+        RC_RESULTS[targetCh] = { state: 'error', periodLabel, error: e.message || String(e) };
+        renderRcResults_();
       } finally {
-        if (runBtn) runBtn.disabled = false;
+        RC_RUNNING[targetCh] = false;
+        updateRcTabBadges_();
       }
     }
+
+
+    function runRcAllChannels() {
+      const channels = ['tiktok', 'shopee', 'lazada', 'facebook'].filter(ch => (RC_FILES[ch] || []).length > 0 && !RC_RUNNING[ch]);
+      if (!channels.length) {
+        return showMsg('rcResultBox', 'Chưa có sàn nào được nạp file (hoặc tất cả sàn đã nạp đang chạy). Hãy nạp file vào các tab TikTok, Shopee, Lazada, Facebook trước nhé.', 'warn');
+      }
+      channels.forEach(ch => { runRcNow(ch); });
+    }
     switchRcChannel('common');
-
-
     updateRcTabBadges_();
-
-
     if (TOKEN) refreshData();
   </script>
 </body>
 </html>
-
+ 
