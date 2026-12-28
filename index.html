@@ -1378,6 +1378,7 @@
       if (/tổng hợp hóa đơn|tong_hop_hoa_don|hóa đơn phí|hoa_don_phi|chi phí|tokgistic/.test(f)) return 'SAN_PHI_HOA_DON';
       if (/amis|misa|doanh thu|doanh_thu|ban_hang|bán hàng/.test(f)) return 'AMIS_DOANH_THU';
       if (/tiền về|tien_ve|quyết toán|quyet_toan|rút tiền|rut_tien|income|payout|settlement|payment/.test(f)) return 'SAN_TIEN_VE';
+      if (/tổng hợp|tong_hop|tong hop/.test(f) && /đơn hàng|don_hang/.test(f)) return 'UNKNOWN';
       if (/đơn hàng|don_hang|vận đơn|van_don|order|shipping/.test(f)) return 'SAN_DON_HANG';
       if (/tên hạng mục phí|đơn vị phát hành|mã số thuế bên bán|mst bên bán/.test(hStr)) return 'SAN_PHI_HOA_DON';
       if (/phát sinh có|ghi có|thu \(gửi vào\)|nội dung giao dịch/.test(hStr)) return 'SAO_KE_NGAN_HANG';
@@ -1418,6 +1419,21 @@
       return bestIdx;
     }
     function xlReadSheet_(ws) {
+      if (ws && typeof XLSX !== 'undefined') {
+        let minR = 1e9, minC = 1e9, maxR = -1, maxC = -1;
+        const keys = Object.keys(ws);
+        for (let k = 0; k < keys.length; k++) {
+          if (keys[k].charCodeAt(0) === 33) continue;
+          const cellPos = XLSX.utils.decode_cell(keys[k]);
+          if (cellPos.r < minR) minR = cellPos.r;
+          if (cellPos.c < minC) minC = cellPos.c;
+          if (cellPos.r > maxR) maxR = cellPos.r;
+          if (cellPos.c > maxC) maxC = cellPos.c;
+        }
+        if (maxR >= 0 && maxC >= 0) {
+          ws['!ref'] = XLSX.utils.encode_range({ s: { r: minR, c: minC }, e: { r: maxR, c: maxC } });
+        }
+      }
       const raw = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '', cellDates: true });
       if (!raw || !raw.length) return { headers: [], rows: [] };
       const hIdx = xlDetectHeader_(raw);
