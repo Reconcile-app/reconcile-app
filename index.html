@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿ <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -324,7 +324,7 @@
           <div id="rcFileList" style="margin-top:10px"></div>
 
 
-          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0 6px;font-size:13.5px;color:#334155">
+          <div id="rcAiCheckRow" class="hidden" style="display:none;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0 6px;font-size:13.5px;color:#334155">
             <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="rcAutoAiBank" style="width:auto;margin:0" /> Tự chạy AI phân loại sao kê sau khi đối chiếu</label>
             <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="rcAutoAiMismatch" style="width:auto;margin:0" /> Tự chạy AI soi lỗi lệch sau khi đối chiếu</label>
           </div>
@@ -1188,6 +1188,7 @@
 
 
 
+    const SHOW_AI_UI = false; // Đổi thành true khi muốn hiện lại các nút/tùy chọn AI trên giao diện
     let RC_CHANNEL = 'common';
     const RC_CHANNEL_LABELS = {
       common: 'Dùng chung',
@@ -1783,8 +1784,8 @@
           + `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">`
           + (repUrl ? `<a href="${esc(repUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Mở Google Sheets ↗</a>` : '')
           + (xlsxUrl ? `<a href="${esc(xlsxUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ok btn-sm">&#11015; Tải Excel (.xlsx)</a>` : '')
-          + `<button type="button" class="btn btn-ai-soft btn-sm" onclick="runAiBankClassify('${esc(aiKey)}','${esc(repUrl)}','${esc(it.businessId || '')}')">AI Phân loại sao kê</button>`
-          + `<button type="button" class="btn btn-ai-soft btn-sm" onclick="runAiMismatch('${esc(aiKey)}','${esc(repUrl)}','${esc(it.businessId || '')}')">AI Soi lỗi lệch</button>`
+          + (SHOW_AI_UI ? `<button type="button" class="btn btn-ai-soft btn-sm" onclick="runAiBankClassify('${esc(aiKey)}','${esc(repUrl)}','${esc(it.businessId || '')}')">AI Phân loại sao kê (chỉ hiển thị gợi ý)</button>` : '')
+          + (SHOW_AI_UI ? `<button type="button" class="btn btn-ai-soft btn-sm" onclick="runAiMismatch('${esc(aiKey)}','${esc(repUrl)}','${esc(it.businessId || '')}')">AI Soi lỗi lệch (chỉ hiển thị gợi ý)</button>` : '')
           + `</div>`
           + `<div id="aiRep_${esc(aiKey)}" class="ai-inline-out"></div>`
           + `</div>`;
@@ -1857,8 +1858,8 @@
           renderRcResults_();
           const repUrl = safeUrl(res.report.url);
           const aiKey = 'rc_' + targetCh;
-          const wantBank = $('rcAutoAiBank') && $('rcAutoAiBank').checked;
-          const wantMis = $('rcAutoAiMismatch') && $('rcAutoAiMismatch').checked;
+          const wantBank = SHOW_AI_UI && $('rcAutoAiBank') && $('rcAutoAiBank').checked;
+          const wantMis = SHOW_AI_UI && $('rcAutoAiMismatch') && $('rcAutoAiMismatch').checked;
           if (wantBank) runAiBankClassify(aiKey, repUrl, repBiz);
           else if (wantMis) runAiMismatch(aiKey, repUrl, repBiz);
           refreshData().catch(() => {});
@@ -1889,3 +1890,4 @@
   </script>
 </body>
 </html>
+ 
