@@ -22,6 +22,7 @@
       --info-bg: #eef2ff; --info-tx: #4338ca;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    button, input, select, textarea { font-family: 'Times New Roman', Times, Georgia, serif; }
 
 
     body { margin: 0; font-family: 'Times New Roman', Times, Georgia, serif; background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 42%, #f1f5f9 100%); min-height: 100vh; color: var(--text); font-size: 15.5px; line-height: 1.5; }
@@ -132,9 +133,9 @@
 
 
     .subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
-    .subtab { border: 1px solid var(--border); background: #fff; color: var(--muted); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .subtab { border: 1px solid var(--border); background: #fff; color: #334155; border-radius: 999px; padding: 7px 15px; font-family: 'Times New Roman', Times, Georgia, serif; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; letter-spacing: 0.1px; }
     .subtab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .rc-sticky-bar { position: sticky; top: 52px; z-index: 15; background: #fff; margin: -16px -16px 12px; padding: 12px 16px 8px; border-bottom: 1px solid var(--border); border-radius: 14px 14px 0 0; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+    .rc-sticky-bar { position: sticky; top: 52px; z-index: 15; background: #fff; margin: -20px -20px 14px; padding: 12px 20px 8px; border-bottom: 1px solid var(--border); border-radius: 16px 16px 0 0; box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
     .rc-sticky-bar .subtabs { margin-bottom: 4px; padding-bottom: 4px; }
     .rc-quick-bar { display: flex; gap: 6px; align-items: center; overflow-x: auto; padding: 4px 0 2px; }
     .rc-quick-bar:empty { display: none; }
@@ -1188,6 +1189,13 @@
 
 
     let RC_CHANNEL = 'common';
+    const RC_CHANNEL_LABELS = {
+      common: 'Dùng chung',
+      tiktok: 'TikTok Shop',
+      shopee: 'Shopee',
+      lazada: 'Lazada',
+      facebook: 'Facebook (VTP / SPX)'
+    };
     const RC_FILES = { common: [], tiktok: [], shopee: [], lazada: [], facebook: [] };
     const RC_UPLOADS = {
       common: { active: 0, done: 0, total: 0 },
